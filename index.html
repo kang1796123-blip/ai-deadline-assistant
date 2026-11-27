@@ -6,6 +6,11 @@
 <title>AI 일정 비서</title>
 <meta name="description" content="강의계획서 사진이나 공지 글을 올리면 과제·시험 마감을 정리해 주는 대학생 일정 비서">
 <meta name="theme-color" content="#2B7A4B">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="일정 비서">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='11' fill='%232B7A4B'/%3E%3Cpath d='M15.5 22l3 3 6-6' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,6 +249,46 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
 @media (min-width: 821px) { .toast { bottom: 28px; } }
 .foot { max-width: 1120px; margin: 0 auto; padding: 0 16px 28px; font-size: 12px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
 @media (max-width: 820px) { .foot { display: none; } }
+/* crunch warning */
+.crunch { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--warn-line); background: var(--warn-soft); border-radius: 16px; padding: 14px 16px; }
+.crunch .ci { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--warn); color: #fff; display: grid; place-items: center; }
+.crunch b { display: block; font-size: 15px; }
+.crunch p { margin: 2px 0 0; font-size: 13.5px; color: var(--body); }
+/* weekly load */
+.load { display: flex; flex-direction: column; gap: 8px; }
+.lrow { display: grid; grid-template-columns: 86px minmax(0, 1fr) 28px; align-items: center; gap: 10px; font-size: 12.5px; }
+.lrow span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lrow em { font-style: normal; font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
+.lbar { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.lbar i { display: block; height: 100%; border-radius: 6px; background: var(--green); }
+.lrow.hot .lbar i { background: var(--warn); }
+.lrow.hot em { color: var(--warn); }
+/* course chips */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; color: var(--body); display: inline-flex; align-items: center; gap: 6px; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+/* plan */
+.plan-in { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.plan-in label { font-size: 13px; color: var(--muted); }
+.plan-in .inp { width: 74px; }
+.plan-in .inp.note { flex: 1; min-width: 160px; width: auto; }
+.pl-sum { font-size: 14.5px; font-weight: 700; margin: 4px 0 8px; }
+.pl-day { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+.pl-item { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.pl-item .min { font-size: 12.5px; font-weight: 900; color: var(--green-deep); background: var(--green-soft); border-radius: 8px; text-align: center; padding: 6px 0; height: fit-content; font-variant-numeric: tabular-nums; }
+.pl-item b { display: block; font-size: 14.5px; }
+.pl-item span { font-size: 12.5px; color: var(--muted); }
+.pl-warn { font-size: 13px; color: var(--warn); margin-top: 8px; }
+/* import */
+.imp { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-top: 1px solid var(--line); }
+.imp input { width: 18px; height: 18px; accent-color: var(--green); flex: none; }
+.imp .rm span { display: block; }
+.dup { font-size: 11.5px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+.filechip { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink); text-align: left; }
+.filechip .ico { width: 28px; height: 28px; color: var(--danger); }
+.filechip b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.filechip span { font-size: 12.5px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -280,7 +325,7 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
   </div>
 </nav>
 
-<input type="file" id="filePick" accept="image/png,image/jpeg,image/webp,image/heic" hidden>
+<input type="file" id="filePick" accept="image/png,image/jpeg,image/webp,application/pdf" hidden>
 
 <script>
 (function () {
@@ -300,7 +345,12 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
     left: '<path d="M15 6l-6 6 6 6"/>', right: '<path d="M9 6l6 6-6 6"/>',
     shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>',
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-    down: '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>'
+    down: '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
+    pdf: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+    alert: '<path d="M12 3l9.5 16.5H2.5z"/><path d="M12 10v4M12 17h.01"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>'
   };
   var EXAMPLE = [
     '2026-2 소비자행동론 강의계획서',
@@ -379,6 +429,8 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
       img.src = url;
     });
   }
+  function isPDF(f) { return f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '')); }
+  function readURL(file) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).replace(/^data:[^;]*;/, 'data:application/pdf;')); }; r.onerror = function () { rej(new Error('decode')); }; r.readAsDataURL(file); }); }
   function quotaLeft() { var q = lsGet(LS_QUOTA, {}); return q.date === todayISO() ? Math.max(0, DAILY - (q.n || 0)) : DAILY; }
   function useQuota() { var q = lsGet(LS_QUOTA, {}); if (q.date !== todayISO()) q = { date: todayISO(), n: 0 }; q.n++; lsSet(LS_QUOTA, q); }
 
@@ -412,7 +464,8 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
   }
 
   /* ---------------- state ---------------- */
-  var S = { view: 'home', step: 'input', mode: 'photo', text: '', course: '', file: null, fileURL: '', review: [], engine: 'rule', err: '', ctl: null, saved: [], month: new Date(), sel: todayISO(), modal: '', aiOn: false };
+  var S = { view: 'home', step: 'input', mode: 'photo', text: '', course: '', file: null, fileURL: '', review: [], engine: 'rule', err: '', ctl: null, saved: [], month: new Date(), sel: todayISO(), modal: '', aiOn: false, filter: '', plan: null, planBusy: false, planErr: '', hours: 3, note: '', imp: null };
+  var installEvt = null;
   S.month.setDate(1);
 
   /* ---------------- views ---------------- */
@@ -451,23 +504,146 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
         '<div class="inline"><label class="sub" for="h-' + esc(x.id) + '">확정 날짜</label><input class="inp" type="date" id="h-' + esc(x.id) + '" value="' + esc(x.date || '') + '"><button class="btn sm" type="button" data-a="confirmHold" data-id="' + esc(x.id) + '">확정</button></div></div>';
     }).join('') + '</section>';
   }
+  /* ---------------- workload & crunch ---------------- */
+  function mondayOf(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function isExam(t) { return /시험|고사|퀴즈|테스트/.test(t); }
+  function effort(t) { return /시험|고사/.test(t) ? 240 : /보고서|리포트|레포트|논문|에세이/.test(t) ? 240 : /발표|프로젝트|PPT|피피티/.test(t) ? 180 : /퀴즈|테스트/.test(t) ? 60 : /과제|제출/.test(t) ? 120 : 90; }
+  function weeks(n) {
+    var start = mondayOf(new Date()), out = [], a = active();
+    for (var i = 0; i < n; i++) {
+      var s = new Date(start); s.setDate(start.getDate() + i * 7); var e = new Date(s); e.setDate(s.getDate() + 6);
+      var si = iso(s), ei = iso(e), l = a.filter(function (x) { return x.date >= si && x.date <= ei; });
+      out.push({ start: si, end: ei, list: l, exams: l.filter(function (x) { return isExam(x.title); }).length, hours: Math.round(l.reduce(function (t, x) { return t + effort(x.title); }, 0) / 60) });
+    }
+    return out;
+  }
+  function wkLabel(w) { var s = parseISO(w.start), e = parseISO(w.end); return (s.getMonth() + 1) + '/' + s.getDate() + '–' + (e.getMonth() + 1) + '/' + e.getDate(); }
+  function crunchHTML() {
+    var ws = weeks(6), hot = ws.filter(function (w) { return w.list.length >= 3 || w.exams >= 2; })[0];
+    if (!hot) return '';
+    var big = hot.list.slice().sort(function (p, q) { return effort(q.title) - effort(p.title); }).slice(0, 2);
+    var thisWeek = hot.start === ws[0].start;
+    return '<div class="crunch" role="status"><div class="ci">' + ic('alert') + '</div><div><b>' + (thisWeek ? '이번 주' : wkLabel(hot) + ' 주') + '에 마감 ' + hot.list.length + '건이 몰려 있어요' + (hot.exams ? ' (시험 ' + hot.exams + ')' : '') + '</b><p>예상 작업량 약 ' + hot.hours + '시간이에요. ' + (thisWeek ? '오늘의 계획으로 순서를 정해 보세요.' : '미리 시작하면 좋을 것: ' + big.map(function (x) { return esc(x.title); }).join(', ')) + '</p></div></div>';
+  }
+  function loadHTML() {
+    var ws = weeks(6), max = Math.max(4, Math.max.apply(null, ws.map(function (w) { return w.list.length; })));
+    return '<section class="panel"><div class="ph"><h2>앞으로 6주 마감 분포</h2></div><div class="load">' + ws.map(function (w, i) {
+      var hot = w.list.length >= 3 || w.exams >= 2;
+      return '<div class="lrow' + (hot ? ' hot' : '') + '"><span>' + (i === 0 ? '이번 주' : wkLabel(w)) + '</span><div class="lbar" role="img" aria-label="' + (i === 0 ? '이번 주' : wkLabel(w)) + ' 마감 ' + w.list.length + '건' + (hot ? ', 몰림' : '') + '"><i style="width:' + Math.round(w.list.length / max * 100) + '%"></i></div><em>' + w.list.length + '</em></div>';
+    }).join('') + '</div></section>';
+  }
+  function coursesOf(list) { var seen = {}, out = []; list.forEach(function (x) { if (!seen[x.course]) { seen[x.course] = 1; out.push(x.course); } }); return out; }
+  function chipsHTML(list) {
+    var cs = coursesOf(list); if (cs.length < 2) return '';
+    return '<div class="chips" role="group" aria-label="과목으로 거르기"><button class="chip" type="button" data-a="filter" data-v="" aria-pressed="' + (!S.filter) + '">전체</button>' + cs.map(function (c) { return '<button class="chip" type="button" data-a="filter" data-v="' + esc(c) + '" aria-pressed="' + (S.filter === c) + '"><i style="background:' + colorOf(c) + '"></i>' + esc(c) + '</button>'; }).join('') + '</div>';
+  }
+
+  /* ---------------- plan ---------------- */
+  var LS_PLAN = 'ais-plan-v1';
+  (function () { var p = lsGet(LS_PLAN, null); if (p && p.date === todayISO()) { S.plan = p.plan; S.hours = p.hours || 3; } })();
+  function rulePlan(list, hours) {
+    var t = todayISO(), budget = Math.round(hours * 60), up = list.filter(function (x) { return x.date >= t && dday(x.date) <= 21; });
+    var scored = up.map(function (x) { var e = effort(x.title), d = Math.max(1, dday(x.date)); return { x: x, need: Math.min(e, Math.max(30, Math.round(e / Math.min(d, 4) / 15) * 15)), score: e / d }; }).sort(function (p, q) { return q.score - p.score; });
+    var verb = function (x) { return /시험|고사/.test(x.title) ? '범위 정리하고 1회독' : /보고서|리포트|레포트/.test(x.title) ? '개요 잡고 초안 쓰기' : /발표|프로젝트/.test(x.title) ? '자료 구성하기' : '마무리하기'; };
+    var mk = function (o) { var d = dday(o.x.date); return { itemId: o.x.id, task: o.x.title + ' — ' + verb(o.x), minutes: o.need, why: (d === 0 ? '오늘 마감' : 'D-' + d) + ' · 예상 ' + Math.round(effort(o.x.title) / 60) + '시간짜리 작업' }; };
+    var today = [], tomorrow = [], used = 0;
+    scored.forEach(function (o) { if (used + o.need <= budget || !today.length) { today.push(mk(o)); used += o.need; } else if (tomorrow.length < 3) tomorrow.push(mk(o)); });
+    var warn = weeks(2).filter(function (w) { return w.list.length >= 3; }).map(function (w, i) { return (w.start === weeks(1)[0].start ? '이번 주' : wkLabel(w) + ' 주') + '에 마감 ' + w.list.length + '건이 몰려 있어요.'; });
+    return { summary: today.length ? '오늘은 ' + today.length + '가지, 약 ' + Math.round(used / 6) / 10 + '시간이면 돼요.' : '3주 안에 남은 마감이 없어요.', today: today.slice(0, 5), tomorrow: tomorrow, warnings: warn };
+  }
+  function planHTML() {
+    var a = active().filter(function (x) { return x.date >= todayISO(); });
+    if (!a.length) return '';
+    var ai = S.aiOn && quotaLeft() > 0, P = S.plan;
+    var h = '<section class="panel"><div class="ph"><h2>오늘의 계획</h2><span class="engine"><i class="' + (ai ? 'on' : '') + '"></i>' + (ai ? 'AI 계획' : '기본 계획') + '</span></div>' +
+      '<div class="plan-in"><label for="hours">오늘 쓸 수 있는 시간</label><input class="inp" id="hours" type="number" min="0.5" max="16" step="0.5" value="' + S.hours + '"><span class="sub">시간</span>' +
+      (ai ? '<input class="inp note" id="pnote" type="text" maxlength="100" placeholder="메모 (예: 저녁 6~10시 알바)" value="' + esc(S.note) + '">' : '') +
+      '<button class="btn sm" type="button" data-a="plan"' + (S.planBusy ? ' disabled' : '') + '>' + ic('spark') + (S.planBusy ? '짜는 중…' : P ? '다시 짜기' : '계획 짜기') + '</button></div>';
+    if (S.planErr) h += '<div class="err" style="margin-top:10px">' + esc(S.planErr) + '</div>';
+    if (P) {
+      var byId2 = {}; items.forEach(function (x) { byId2[x.id] = x; });
+      var row = function (r) { var x = byId2[r.itemId]; return '<div class="pl-item"><div class="min">' + (+r.minutes || 0) + '분</div><div><b>' + esc(r.task) + '</b><span>' + (x ? esc(x.course) + ' · ' : '') + esc(r.why || '') + '</span></div></div>'; };
+      h += '<p class="pl-sum">' + esc(P.summary || '') + '</p>';
+      if ((P.today || []).length) h += '<p class="pl-day">오늘</p>' + P.today.slice(0, 6).map(row).join('');
+      if ((P.tomorrow || []).length) h += '<p class="pl-day">내일</p>' + P.tomorrow.slice(0, 4).map(row).join('');
+      (P.warnings || []).slice(0, 2).forEach(function (w) { h += '<p class="pl-warn">' + esc(w) + '</p>'; });
+    } else {
+      h += '<p class="sub" style="margin:10px 0 0">남은 마감과 예상 작업량을 보고 오늘·내일 할 순서를 정해 드려요.</p>';
+    }
+    return h + '</section>';
+  }
+  function makePlan() {
+    var hEl = $('hours'), nEl = $('pnote');
+    S.hours = Math.min(16, Math.max(0.5, +(hEl && hEl.value) || 3)); S.note = nEl ? nEl.value.slice(0, 100) : '';
+    var list = active().filter(function (x) { return x.date >= todayISO(); }).slice(0, 30);
+    var done = function (plan) { S.plan = plan; S.planBusy = false; lsSet(LS_PLAN, { date: todayISO(), hours: S.hours, plan: plan }); render(); };
+    S.planErr = '';
+    if (!(S.aiOn && quotaLeft() > 0)) { done(rulePlan(list, S.hours)); return; }
+    S.planBusy = true; render();
+    fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ today: todayISO(), hours: S.hours, note: S.note, items: list.map(function (x) { return { id: x.id, course: x.course, title: x.title, date: x.date, timeText: x.timeText }; }) }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j && j.plan && typeof j.plan === 'object') { useQuota(); var p = j.plan; done({ summary: String(p.summary || ''), today: Array.isArray(p.today) ? p.today : [], tomorrow: Array.isArray(p.tomorrow) ? p.tomorrow : [], warnings: Array.isArray(p.warnings) ? p.warnings.map(String) : [] }); }
+        else { if (j && j.error === 'ai_unavailable') S.aiOn = false; done(rulePlan(list, S.hours)); }
+      })
+      .catch(function () { done(rulePlan(list, S.hours)); });
+  }
+
+  /* ---------------- share & import ---------------- */
+  function b64u(str) { var b = new TextEncoder().encode(str), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); }
+  function shareList(list, label) {
+    list = list.filter(function (x) { return x.date; }).slice(0, 30);
+    if (!list.length) { toast('공유할 마감이 없어요'); return; }
+    var url = location.origin + '/#s=' + b64u(JSON.stringify({ v: 1, i: list.map(function (x) { return [x.course, x.title, x.date, x.timeText || '']; }) }));
+    var text = (label || '마감') + ' ' + list.length + '건을 정리했어요. 링크를 열면 내 일정에 바로 추가돼요.';
+    if (navigator.share) { navigator.share({ title: 'AI 일정 비서', text: text, url: url }).catch(function () {}); return; }
+    var copied = function () { toast('공유 링크를 복사했어요. 단톡방에 붙여넣어 보세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + '\n' + url).then(copied, function () { S.modal = 'link'; S.link = url; render(); });
+    else { S.modal = 'link'; S.link = url; render(); }
+  }
+  function readShare() {
+    var m = /^#s=([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m) return null;
+    try {
+      var o = JSON.parse(unb64u(m[1])); if (!o || !Array.isArray(o.i)) return null;
+      var have = {}; items.forEach(function (x) { have[x.course + '|' + x.title + '|' + x.date] = 1; });
+      return o.i.slice(0, 40).map(function (r) {
+        var x = { course: String(r[0] || '과목 미입력').slice(0, 40), title: String(r[1] || '').slice(0, 60), date: validISO(String(r[2])) ? String(r[2]) : null, timeText: String(r[3] || '').slice(0, 20) };
+        x.dup = !!have[x.course + '|' + x.title + '|' + x.date]; x.on = !x.dup && !!x.date; return x;
+      }).filter(function (x) { return x.title && x.date; });
+    } catch (e) { return null; }
+  }
+  function importHTML() {
+    var L = S.imp || [], n = L.filter(function (x) { return x.on; }).length;
+    return '<div class="flow"><div class="panel"><div class="okhd"><div class="okm" style="background:var(--green-soft);color:var(--green-deep)">' + ic('share') + '</div><div><h1>친구가 마감 ' + L.length + '건을 보냈어요</h1><p>같은 수업이면 체크된 일정을 내 목록에 바로 넣을 수 있어요.</p></div></div></div>' +
+      '<section class="panel">' + L.map(function (x, i) { return '<label class="imp"><input type="checkbox" data-imp="' + i + '"' + (x.on ? ' checked' : '') + '><span class="cdot" style="background:' + colorOf(x.course) + ';width:4px;align-self:stretch;border-radius:4px"></span><span class="rm"><b>' + esc(x.title) + '</b><span>' + esc(x.course) + ' · ' + esc(label(x)) + '</span></span>' + (x.dup ? '<span class="dup">이미 있음</span>' : ddBadge(x.date)) + '</label>'; }).join('') + '</section>' +
+      '<div class="rowbtns"><button class="btn" type="button" data-a="doImport"' + (n ? '' : ' disabled') + '>' + n + '건 내 목록에 추가</button><button class="btn ghost" type="button" data-a="skipImport">괜찮아요</button></div>' +
+      '<p class="note">' + ic('shield') + '<span>공유 링크에는 과목·항목·날짜만 들어 있고, 서버를 거치지 않아요.</span></p></div>';
+  }
+
+  /* ---------------- home ---------------- */
   function homeHTML() {
     var a = active(), t = todayISO(), d = new Date();
     var wk = parseISO(t); wk.setDate(wk.getDate() + 6); var w = iso(wk);
     var todayN = a.filter(function (x) { return x.date === t; }).length, weekN = a.filter(function (x) { return x.date >= t && x.date <= w; }).length;
     var doneN = items.filter(function (x) { return x.status === 'done'; }).length;
     var next = a.filter(function (x) { return x.date >= t; })[0];
+    var up = a.filter(function (x) { return x.date >= t; });
+    if (S.filter && !up.some(function (x) { return x.course === S.filter; })) S.filter = '';
+    var shown = S.filter ? a.filter(function (x) { return x.course === S.filter; }) : a;
     var h = '<div class="greet" style="margin-bottom:20px"><h1>' + (next ? (dday(next.date) === 0 ? '오늘 마감이 있어요' : '다음 마감까지 ' + dday(next.date) + '일') : '이번 학기 마감을 정리해 볼까요?') + '</h1><p>' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일' + (next ? ' · ' + esc(next.course) + ' ' + esc(next.title) : '') + '</p></div>' +
-      '<div class="grid2"><div class="col"><div class="drop" id="qdrop"><div class="dico">' + ic('upload') + '</div><div><b>강의계획서·공지 캡처 올리기</b><span>사진을 끌어다 놓거나 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣으세요</span></div>' +
-      '<div class="dact"><button class="btn" type="button" data-a="pickFile">' + ic('image') + '사진 선택</button><button class="btn ghost" type="button" data-a="startText">' + ic('text') + '글로 넣기</button></div></div>' +
-      holdHTML() +
-      '<section class="panel"><div class="ph"><h2>다가오는 마감</h2><button class="btn ghost sm" type="button" data-a="exportAll">' + ic('down') + '캘린더 파일</button></div>';
-    var g = groupsHTML(a);
-    h += g || '<div class="empty"><b>아직 정리한 마감이 없어요</b>강의계획서 캡처를 올리면 과목별 마감이 여기에 모여요.<br><br><button class="btn" type="button" data-a="tryExample">예시 강의계획서로 해보기</button></div>';
-    var past = items.filter(function (x) { return x.status === 'done' || (x.status === 'active' && x.date && x.date < t); });
+      '<div class="grid2"><div class="col">' + crunchHTML() +
+      '<div class="drop" id="qdrop"><div class="dico">' + ic('upload') + '</div><div><b>강의계획서 PDF·공지 캡처 올리기</b><span>파일을 끌어다 놓거나 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣으세요</span></div>' +
+      '<div class="dact"><button class="btn" type="button" data-a="pickFile">' + ic('upload') + '파일 선택</button><button class="btn ghost" type="button" data-a="startText">' + ic('text') + '글로 넣기</button></div></div>' +
+      holdHTML() + planHTML() +
+      '<section class="panel"><div class="ph"><h2>다가오는 마감</h2><div class="rowbtns"><button class="btn ghost sm" type="button" data-a="shareUp"' + (up.length ? '' : ' disabled') + '>' + ic('share') + '공유</button><button class="btn ghost sm" type="button" data-a="exportAll"' + (up.length ? '' : ' disabled') + '>' + ic('down') + '캘린더 파일</button></div></div>' + chipsHTML(up);
+    var g = groupsHTML(shown);
+    h += g || '<div class="empty"><b>아직 정리한 마감이 없어요</b>강의계획서 PDF나 캡처를 올리면 과목별 마감이 여기에 모여요.<br><br><button class="btn" type="button" data-a="tryExample">예시 강의계획서로 해보기</button></div>';
+    var past = items.filter(function (x) { return (x.status === 'done' || (x.status === 'active' && x.date && x.date < t)) && (!S.filter || x.course === S.filter); });
     if (past.length) h += '<details class="more"><summary>완료·지난 마감 ' + past.length + '건</summary>' + past.sort(function (p, q) { return p.date < q.date ? 1 : -1; }).map(function (x) { return rowHTML(x); }).join('') + '</details>';
     h += '</section></div><div class="col">' +
       '<div class="stats"><div class="stat hot"><b>' + todayN + '</b><span>오늘 마감</span></div><div class="stat"><b>' + weekN + '</b><span>7일 안</span></div><div class="stat' + (holds().length ? ' hot' : '') + '"><b>' + holds().length + '</b><span>확인 필요</span></div><div class="stat ok"><b>' + doneN + '</b><span>완료</span></div></div>' +
+      (a.length ? loadHTML() : '') +
       '<section class="panel">' + miniCal() + '</section>' +
       dayListHTML() + '</div></div>';
     return h;
@@ -496,11 +672,11 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
   }
   function inputHTML() {
     var left = quotaLeft(), ai = S.aiOn && left > 0;
-    var h = '<div class="ph" style="margin:0"><div class="seg" role="group" aria-label="입력 방식"><button type="button" data-a="mode" data-v="photo" aria-pressed="' + (S.mode === 'photo') + '">' + '사진</button><button type="button" data-a="mode" data-v="text" aria-pressed="' + (S.mode === 'text') + '">글</button></div>' +
+    var h = '<div class="ph" style="margin:0"><div class="seg" role="group" aria-label="입력 방식"><button type="button" data-a="mode" data-v="photo" aria-pressed="' + (S.mode === 'photo') + '">사진·PDF</button><button type="button" data-a="mode" data-v="text" aria-pressed="' + (S.mode === 'text') + '">글</button></div>' +
       '<span class="engine"><i class="' + (ai ? 'on' : '') + '"></i>' + (ai ? 'AI 정리 · 오늘 ' + left + '회 남음' : S.aiOn ? '오늘 AI 횟수를 다 썼어요 · 기본 정리' : '기본 정리 모드') + '</span></div>';
     if (S.mode === 'photo') {
-      h += '<div class="pdrop" id="pdrop">' + (S.fileURL ? '<img src="' + S.fileURL + '" alt="올린 캡처 미리보기"><button class="btn ghost sm" type="button" data-a="pickFile">다른 사진 선택</button>' : ic('image') + '<b style="color:var(--ink)">강의계획서나 공지 캡처를 올려 주세요</b><span>끌어다 놓기 · <kbd>Ctrl</kbd>+<kbd>V</kbd> 붙여넣기 · 사진 선택</span><button class="btn" type="button" data-a="pickFile">사진 선택</button>') + '</div>';
-      if (!ai) h += '<div class="err">' + (S.aiOn ? '오늘 AI 정리 횟수(' + DAILY + '회)를 다 썼어요. 내일 다시 쓰거나 ‘글’로 붙여넣어 주세요.' : '지금은 사진 인식을 쓸 수 없어요. ‘글’ 탭에 공지 내용을 붙여넣어 주세요.') + '</div>';
+      h += '<div class="pdrop" id="pdrop">' + (S.file && isPDF(S.file) ? '<div class="filechip">' + ic('pdf') + '<div><b>' + esc(S.file.name) + '</b><span>PDF · ' + Math.max(1, Math.round(S.file.size / 1024)) + 'KB</span></div></div><button class="btn ghost sm" type="button" data-a="pickFile">다른 파일 선택</button>' : S.fileURL ? '<img src="' + S.fileURL + '" alt="올린 캡처 미리보기"><button class="btn ghost sm" type="button" data-a="pickFile">다른 파일 선택</button>' : ic('image') + '<b style="color:var(--ink)">강의계획서 PDF나 공지 캡처를 올려 주세요</b><span>끌어다 놓기 · <kbd>Ctrl</kbd>+<kbd>V</kbd> 붙여넣기 · 파일 선택</span><button class="btn" type="button" data-a="pickFile">파일 선택</button>') + '</div>';
+      if (!ai) h += '<div class="err">' + (S.aiOn ? '오늘 AI 정리 횟수(' + DAILY + '회)를 다 썼어요. 내일 다시 쓰거나 ‘글’로 붙여넣어 주세요.' : '지금은 사진·PDF 인식을 쓸 수 없어요. ‘글’ 탭에 공지 내용을 붙여넣어 주세요.') + '</div>';
     } else {
       h += '<div class="field"><label for="src">강의계획서·공지 내용</label><textarea class="inp" id="src" placeholder="LMS 공지나 강의계획서의 일정 부분을 복사해서 붙여넣어 주세요.">' + esc(S.text) + '</textarea></div><div><button class="linkbtn" type="button" data-a="example">예시 강의계획서 넣기</button></div>';
     }
@@ -511,7 +687,7 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
     return h;
   }
   function processHTML() {
-    return '<div class="panel loading"><div class="spin" aria-hidden="true"></div><b>마감을 찾고 있어요</b><span>' + (S.engine === 'ai' ? (S.mode === 'photo' ? '사진 속 글자를 읽는 중이에요. 보통 10~30초 걸려요.' : 'AI가 원문을 읽는 중이에요.') : '줄마다 날짜와 마감 표현을 찾는 중이에요.') + '</span><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><button class="btn ghost sm" type="button" data-a="stop">중단</button></div>';
+    return '<div class="panel loading"><div class="spin" aria-hidden="true"></div><b>마감을 찾고 있어요</b><span>' + (S.engine === 'ai' ? (S.mode === 'photo' ? (S.file && isPDF(S.file) ? 'PDF 강의계획서를 읽는 중이에요. 보통 15~40초 걸려요.' : '사진 속 글자를 읽는 중이에요. 보통 10~30초 걸려요.') : 'AI가 원문을 읽는 중이에요.') : '줄마다 날짜와 마감 표현을 찾는 중이에요.') + '</span><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><button class="btn ghost sm" type="button" data-a="stop">중단</button></div>';
   }
   function reviewHTML() {
     if (!S.review.length) return '<div class="panel empty"><b>마감을 찾지 못했어요</b>제출·시험·발표 같은 말과 날짜가 함께 있는 부분을 넣어 주세요.<br><br><button class="btn" type="button" data-a="back">다시 넣기</button></div>';
@@ -533,30 +709,43 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
     var sv = S.saved.filter(function (x) { return x.status === 'active'; }), hd = S.saved.filter(function (x) { return x.status === 'hold'; });
     return '<div class="panel"><div class="okhd"><div class="okm">' + ic('check') + '</div><div><h1>' + sv.length + '건을 저장했어요</h1><p>' + (hd.length ? '확인 필요 ' + hd.length + '건은 대시보드에 따로 모아 뒀어요. ' : '') + '캘린더 아이콘을 누르면 Google 캘린더에도 들어가요.</p></div></div></div>' +
       (sv.length ? '<section class="panel">' + sv.map(function (x) { return rowHTML(x); }).join('') + '</section>' : '') +
-      '<div class="rowbtns">' + (sv.length ? '<button class="btn" type="button" data-a="exportSaved">' + ic('down') + '이번 일정 캘린더 파일로 받기</button>' : '') + '<button class="btn ghost" type="button" data-a="nav" data-v="home">대시보드로</button><button class="btn ghost" type="button" data-a="again">하나 더 정리하기</button></div>' +
+      '<div class="rowbtns">' + (sv.length ? '<button class="btn" type="button" data-a="exportSaved">' + ic('down') + '이번 일정 캘린더 파일로 받기</button><button class="btn ghost" type="button" data-a="shareSaved">' + ic('share') + '같은 수업 친구에게 공유</button>' : '') + '<button class="btn ghost" type="button" data-a="nav" data-v="home">대시보드로</button><button class="btn ghost" type="button" data-a="again">하나 더 정리하기</button></div>' +
       '<p class="note">' + ic('cal') + '<span>캘린더 파일(.ics)은 아이폰·갤럭시·구글 캘린더에서 열면 한 번에 추가되고, 마감 하루 전 알림이 함께 들어가요.</span></p>';
   }
   function addHTML() {
     var body = S.step === 'input' ? inputHTML() : S.step === 'process' ? processHTML() : S.step === 'review' ? reviewHTML() : doneHTML();
     return '<div class="flow">' + stepsHTML() + (S.step === 'input' ? '<div class="panel" style="display:flex;flex-direction:column;gap:16px">' + body + '</div>' : body) + '</div>';
   }
+  function isStandalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function installHTML() {
+    if (isStandalone()) return '<p>지금 앱으로 실행 중이에요.</p>';
+    if (installEvt) return '<p>홈 화면이나 작업 표시줄에 아이콘이 생기고, 앱처럼 전체 화면으로 열려요.</p><button class="btn ghost" type="button" data-a="install">' + ic('phone') + '앱으로 설치하기</button>';
+    if (isIOS()) return '<p>Safari 아래쪽 <b>공유 버튼</b>을 누르고 <b>홈 화면에 추가</b>를 고르면 앱처럼 쓸 수 있어요.</p>';
+    return '<p>크롬·엣지 주소창 오른쪽의 설치 아이콘이나, 안드로이드 크롬 메뉴의 <b>홈 화면에 추가</b>로 설치할 수 있어요.</p>';
+  }
+  function linkHTML() {
+    return '<div class="dim" data-a="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="lt" data-stop="1"><h2 id="lt">공유 링크</h2><p>아래 링크를 복사해서 친구에게 보내 주세요. 열면 일정을 바로 가져갈 수 있어요.</p><textarea class="inp" id="linkbox" readonly style="min-height:110px;font-size:12.5px">' + esc(S.link || '') + '</textarea><button class="btn block" type="button" data-a="closeModal">닫기</button></div></div>';
+  }
   function settingsHTML() {
+    if (S.modal === 'link') return linkHTML();
     var n = items.length;
     return '<div class="dim" data-a="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-stop="1"><h2 id="mt">설정</h2>' +
+      '<div class="sec"><b>앱으로 설치</b>' + installHTML() + '</div>' +
       '<div class="sec"><b>캘린더로 내보내기</b><p>저장한 마감 ' + active().length + '건을 캘린더 파일(.ics)로 받아요. 마감 하루 전 알림이 함께 들어가요.</p><button class="btn ghost" type="button" data-a="exportAll">' + ic('down') + '캘린더 파일 받기</button></div>' +
       '<div class="sec"><b>데이터</b><p>마감 목록은 이 브라우저에만 저장돼요. 다른 기기에서는 보이지 않아요.</p>' +
       (S.modal === 'confirmWipe' ? '<p style="color:var(--danger)">저장한 ' + n + '건이 모두 지워지고 되돌릴 수 없어요.</p><div class="rowbtns"><button class="btn danger" type="button" data-a="wipe">모두 지우기</button><button class="btn ghost" type="button" data-a="settings">취소</button></div>' : '<button class="btn ghost" type="button" data-a="askWipe"' + (n ? '' : ' disabled') + '>모든 마감 지우기</button>') + '</div>' +
-      '<div class="sec"><b>개인정보</b><p>올린 사진과 글은 일정 정리에만 쓰고 서버에 저장하지 않아요. 사진 정리에는 Google Gemini를 쓰며, 무료 등급 특성상 입력 내용이 Google 서비스 개선에 쓰일 수 있어요. 이름·학번은 가리고 올려 주세요.</p></div>' +
+      '<div class="sec"><b>개인정보</b><p>올린 사진·PDF·글은 일정 정리에만 쓰고 서버에 저장하지 않아요. 공유 링크에는 과목·항목·날짜만 담겨요. 정리에는 Google Gemini를 쓰며, 무료 등급 특성상 입력 내용이 Google 서비스 개선에 쓰일 수 있어요. 이름·학번은 가리고 올려 주세요.</p></div>' +
       '<button class="btn block" type="button" data-a="closeModal">닫기</button></div></div>';
   }
 
   /* ---------------- render ---------------- */
   function render() {
     var m = $('main');
-    m.innerHTML = S.view === 'home' ? homeHTML() : S.view === 'calendar' ? calHTML() : addHTML();
+    m.innerHTML = S.view === 'home' ? homeHTML() : S.view === 'calendar' ? calHTML() : S.view === 'import' ? importHTML() : addHTML();
     document.querySelectorAll('[data-a="nav"]').forEach(function (b) { var v = b.getAttribute('data-v'); if (b.closest('.nav') || b.closest('.tabs')) { if (v === S.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } });
     var old = document.querySelector('.dim'); if (old) old.remove();
-    if (S.modal) { document.body.insertAdjacentHTML('beforeend', settingsHTML()); }
+    if (S.modal) { document.body.insertAdjacentHTML('beforeend', settingsHTML()); var lb = $('linkbox'); if (lb) { lb.focus(); lb.select(); } }
     bindDrops();
     var src = $('src'); if (src) src.addEventListener('input', function () { S.text = src.value; });
     var co = $('course'); if (co) co.addEventListener('input', function () { S.course = co.value; });
@@ -568,9 +757,10 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
 
   /* ---------------- file handling ---------------- */
   function setFile(f, autorun) {
-    if (!f || !/^image\//.test(f.type)) { toast('이미지 파일만 올릴 수 있어요'); return; }
+    if (!f || !(/^image\//.test(f.type) || isPDF(f))) { toast('사진(JPG·PNG)이나 PDF만 올릴 수 있어요'); return; }
+    if (isPDF(f) && f.size > 3 * 1024 * 1024) { toast('PDF는 3MB까지 올릴 수 있어요. 일정 페이지만 저장해서 올려 주세요'); return; }
     if (S.fileURL) URL.revokeObjectURL(S.fileURL);
-    S.file = f; S.fileURL = URL.createObjectURL(f); S.mode = 'photo'; S.err = ''; S.view = 'add'; S.step = 'input';
+    S.file = f; S.fileURL = isPDF(f) ? '' : URL.createObjectURL(f); S.mode = 'photo'; S.err = ''; S.view = 'add'; S.step = 'input';
     if (autorun && S.aiOn && quotaLeft() > 0) run(); else { render(); window.scrollTo(0, 0); }
   }
   function bindDrops() {
@@ -598,14 +788,14 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
     S.err = '';
     var course = (S.course || '').trim();
     if (S.mode === 'text' && !S.text.trim()) { S.err = '정리할 내용을 붙여넣어 주세요.'; render(); return; }
-    if (S.mode === 'photo' && !S.file) { S.err = '사진을 먼저 올려 주세요.'; render(); return; }
+    if (S.mode === 'photo' && !S.file) { S.err = '파일을 먼저 올려 주세요.'; render(); return; }
     var ai = S.aiOn && quotaLeft() > 0;
-    if (S.mode === 'photo' && !ai) { S.err = S.aiOn ? '오늘 AI 정리 횟수를 다 썼어요. ‘글’로 붙여넣어 주세요.' : '지금은 사진 인식을 쓸 수 없어요. ‘글’로 붙여넣어 주세요.'; render(); return; }
+    if (S.mode === 'photo' && !ai) { S.err = S.aiOn ? '오늘 AI 정리 횟수를 다 썼어요. ‘글’로 붙여넣어 주세요.' : '지금은 사진·PDF 인식을 쓸 수 없어요. ‘글’로 붙여넣어 주세요.'; render(); return; }
     S.engine = ai ? 'ai' : 'rule'; S.step = 'process'; S.view = 'add'; render(); window.scrollTo(0, 0);
     if (!ai) { setTimeout(function () { if (S.step === 'process') toReview(ruleExtract(S.text, course)); }, 700); return; }
     var ctl = new AbortController(); S.ctl = ctl;
     var body = { course: course, today: todayISO() };
-    var prep = S.mode === 'photo' ? shrink(S.file).then(function (u) { body.image = u; }) : Promise.resolve(body.text = S.text.slice(0, 12000));
+    var prep = S.mode === 'photo' ? (isPDF(S.file) ? readURL(S.file) : shrink(S.file)).then(function (u) { body.image = u; }) : Promise.resolve(body.text = S.text.slice(0, 12000));
     prep.then(function () { return fetch('/api/extract', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal }); })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); })
       .then(function (j) {
@@ -613,7 +803,7 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
         if (Array.isArray(j.items)) { useQuota(); toReview(clean(j.items, course)); return; }
         if (j.error === 'ai_unavailable') S.aiOn = false;
         if (S.mode === 'text') { S.engine = 'rule'; toReview(ruleExtract(S.text, course)); return; }
-        failTo(j.error === 'too_large' ? '사진이 너무 커요. 일정 부분만 잘라서 올려 주세요.' : j.status === 429 ? '지금 요청이 많아요. 잠시 뒤에 다시 시도해 주세요.' : '사진에서 일정을 읽지 못했어요. 더 선명한 사진으로 다시 시도해 주세요.');
+        failTo(j.error === 'too_large' ? '파일이 너무 커요. 일정 부분만 잘라서 올려 주세요.' : j.status === 429 ? '지금 요청이 많아요. 잠시 뒤에 다시 시도해 주세요.' : '사진에서 일정을 읽지 못했어요. 더 선명한 사진으로 다시 시도해 주세요.');
       })
       .catch(function (e) {
         if (S.ctl !== ctl) return; S.ctl = null;
@@ -633,6 +823,10 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
   }
 
   /* ---------------- events ---------------- */
+  document.addEventListener('change', function (e) {
+    var el = e.target; if (!el.hasAttribute || !el.hasAttribute('data-imp') || !S.imp) return;
+    S.imp[+el.getAttribute('data-imp')].on = el.checked; render();
+  });
   document.addEventListener('input', function (e) {
     var el = e.target, f = el.getAttribute && el.getAttribute('data-f'); if (!f) return;
     var r = S.review[+el.getAttribute('data-i')]; if (!r) return;
@@ -667,14 +861,29 @@ textarea.inp { min-height: 220px; resize: vertical; line-height: 1.6; }
       case 'exportSaved': downloadICS(S.saved.filter(function (x) { return x.status === 'active'; }), 'new-deadlines.ics'); break;
       case 'settings': S.modal = 'settings'; render(); break;
       case 'askWipe': S.modal = 'confirmWipe'; render(); break;
-      case 'wipe': items = []; save(); S.modal = ''; render(); toast('모든 마감을 지웠어요'); break;
+      case 'wipe': items = []; save(); S.modal = ''; S.plan = null; render(); toast('모든 마감을 지웠어요'); break;
+      case 'filter': S.filter = v || ''; render(); break;
+      case 'plan': makePlan(); break;
+      case 'shareUp': shareList(active().filter(function (z) { return z.date >= todayISO() && (!S.filter || z.course === S.filter); }), S.filter || '이번 학기 마감'); break;
+      case 'shareSaved': var ss = S.saved.filter(function (z) { return z.status === 'active'; }); shareList(ss, ss[0] ? ss[0].course + ' 마감' : '마감'); break;
+      case 'doImport':
+        var now = Date.now(), add = (S.imp || []).filter(function (z) { return z.on; }).map(function (z) { return { id: uid(), course: z.course, title: z.title, date: z.date, timeText: z.timeText, evidence: '친구가 공유한 일정', status: 'active', created: now }; });
+        items = items.concat(add); save(); S.imp = null; history.replaceState(null, '', location.pathname); S.view = 'home'; render(); window.scrollTo(0, 0); toast(add.length + '건을 내 목록에 추가했어요'); break;
+      case 'skipImport': S.imp = null; history.replaceState(null, '', location.pathname); go('home'); break;
+      case 'install': if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; S.modal = ''; render(); }); } break;
       case 'closeModal': if (e.target === b || b.tagName === 'BUTTON') { S.modal = ''; render(); } break;
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.modal) { S.modal = ''; render(); } });
 
-  render();
-  fetch('/api/health').then(function (r) { return r.json(); }).then(function (j) { S.aiOn = !!(j && j.ai); if (S.view === 'add') render(); }).catch(function () { S.aiOn = false; });
+  function checkShare() { var L = readShare(); if (L && L.length) { S.imp = L; S.view = 'import'; render(); window.scrollTo(0, 0); return true; } return false; }
+  window.addEventListener('hashchange', checkShare);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; if (S.modal === 'settings') render(); });
+  window.addEventListener('appinstalled', function () { installEvt = null; toast('앱으로 설치했어요'); });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(function () {});
+  try { if (new URLSearchParams(location.search).get('view') === 'add') { S.view = 'add'; history.replaceState(null, '', '/'); } } catch (e) { /* ignore */ }
+  if (!checkShare()) render();
+  fetch('/api/health').then(function (r) { return r.json(); }).then(function (j) { S.aiOn = !!(j && j.ai); if (S.view === 'add' || S.view === 'home') render(); }).catch(function () { S.aiOn = false; });
 })();
 </script>
 </body>
